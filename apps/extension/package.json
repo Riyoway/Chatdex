@@ -1,0 +1,9 @@
+{
+  "name": "@chatdex/extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chatdex Chrome extension — thin ChatGPT adapter. Load unpacked from this folder.",
+  "scripts": {
+    "build": "node -e \"process.stdout.write('extension is buildless — load unpacked\\n')\""
+  }
+}

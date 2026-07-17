@@ -1,0 +1,24 @@
+{
+  "name": "workbench",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A cross-platform local development workbench that bridges ChatGPT sandbox workflows, Codex, and local projects.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @workbench/desktop",
+    "build": "npm run build -w @workbench/desktop",
+    "typecheck": "npm run typecheck -ws --if-present",
+    "package": "npm run package -w @workbench/desktop",
+    "package:dir": "npm run package:dir -w @workbench/desktop"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {},
+  "devDependencies": {
+    "electron": "^43.1.0"
+  }
+}

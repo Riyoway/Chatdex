@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Chatdex Bridge",
+  "version": "0.1.0",
+  "description": "Connects a ChatGPT conversation to the Chatdex desktop app. Not an official OpenAI product.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzotbQqfLth0hkst6AW9GWadTR+IbN6xBQTTByQiXokLQJU4EWc4tmhhnPzlC69AzNNXxzbJOPdLyge0M8SSs8IVp1gNtM7+l/m9aqlGL7QUhtyIxEsvIl5o+Sjwkg/kgD7TW0VLchfZr9NJjzTUXc0ngVJXWFEAbO45KPnicAvO/2dLk6VkjkNvVQlYXd9Y222SNpfWJVZ9CQTx9Erek7h+15tV+um4lB2X/jTo/s0SM8kabrIUKNV0T5Dqhuog6DEVaHykEurA9cStfLookKVn4iPZfbijxvmZn7Xg/GWi0EoIgD3SVccgjozSOZJn/QPQ/839XZRk58w6bDboAaQIDAQAB",
+  "permissions": ["nativeMessaging", "tabs", "scripting", "cookies"],
+  "host_permissions": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "Chatdex Bridge" }
+}
